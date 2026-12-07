@@ -90,6 +90,14 @@
         pointer-events: none;
     }
 
+    .vjs-quality-selector-button .vjs-icon-placeholder:before {
+        content: 'HD';
+        font-family: Arial, sans-serif;
+        font-size: 1.1em;
+        font-weight: 700;
+        line-height: 2.7em;
+    }
+
     /* chromecast button plugin */
     .vjs-chromecast-button {
         display: inline-block;

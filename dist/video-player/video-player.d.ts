@@ -31,6 +31,7 @@ export declare class VideoPlayer {
     stop(): void;
     isStopped(): boolean;
     private getAndInitPlaySourcesFromConfig;
+    private resetQualitySelection;
     private getPlaySourceFromEntitlement;
     private bindEmeToVideoTech;
     private bindLegacyFairplay;

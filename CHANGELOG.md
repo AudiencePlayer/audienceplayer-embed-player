@@ -1,3 +1,7 @@
+# Unreleased
+
+- Add the optional `qualitySelector` init parameter. It is disabled by default and shows Auto plus the stream's available quality levels only when the browser exposes at least two selectable levels.
+
 # 5.1.6
 
 - Export supportsHLS method

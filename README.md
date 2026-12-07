@@ -83,6 +83,7 @@ Call `.destroy()` to make sure the `finish` stream-pulse is sent, so that the us
 // if you want to preload the player and show the poster, call .initVideoPlayer
 player.initVideoPlayer({
     selector: '.video-wrapper', // query selector for an element where you would like to embed your player
+    qualitySelector: true, // optional; enables the quality selector when HLS exposes multiple levels
     options: {
         poster: 'https://posterImageUrl', // url of image that will be used as the initial player background image
         autoplay: true, // start playing automatically. this will work if play follows a user event
