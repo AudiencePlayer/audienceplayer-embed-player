@@ -74,9 +74,18 @@
         mask-size: 1em;
     }
 
-    /* forward uses the same icon, mirrored horizontally */
+    /*
+     * Both controls share the same source glyph. Keep the semantic direction
+     * obvious by rotating backward -45° and forward +45°. The forward control
+     * is mirrored first, then rotated, so it remains the forward-facing version
+     * of the shared glyph.
+     */
+    .vjs-skip-backward-10 .vjs-icon-placeholder:before {
+        transform: rotate(-45deg);
+    }
+
     .vjs-skip-forward-10 .vjs-icon-placeholder:before {
-        transform: scaleX(-1);
+        transform: rotate(45deg) scaleX(-1);
     }
 
     .vjs-playback-rate-svg {
