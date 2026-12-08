@@ -100,11 +100,12 @@
     }
 
     .vjs-quality-selector-button .vjs-icon-placeholder:before {
-        content: 'HD';
-        font-family: Arial, sans-serif;
-        font-size: 1.1em;
-        font-weight: 700;
-        line-height: 2.7em;
+        // Video.js's bundled cog glyph: a settings launcher, not a claim about
+        // the currently selected playback resolution.
+        content: '\f114';
+        font-family: VideoJS;
+        font-weight: normal;
+        font-style: normal;
     }
 
     /* chromecast button plugin */

@@ -81,11 +81,10 @@
   pointer-events: none;
 }
 .video-js .vjs-quality-selector-button .vjs-icon-placeholder:before {
-  content: "HD";
-  font-family: Arial, sans-serif;
-  font-size: 1.1em;
-  font-weight: 700;
-  line-height: 2.7em;
+  content: "\f114";
+  font-family: VideoJS;
+  font-weight: normal;
+  font-style: normal;
 }
 .video-js {
   /* chromecast button plugin */
