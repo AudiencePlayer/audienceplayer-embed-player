@@ -117,7 +117,7 @@ export function createQualitySelectorPlugin(videojsInstance: any) {
         }
 
         buildCSSClass() {
-            return `vjs-quality-selector-button ${super.buildCSSClass()}`;
+            return `vjs-quality-selector-button vjs-control ${super.buildCSSClass()}`;
         }
     }
 
