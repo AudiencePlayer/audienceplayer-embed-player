@@ -57,10 +57,18 @@
   mask-size: 1em;
 }
 .video-js {
-  /* forward uses the same icon, mirrored horizontally */
+  /*
+   * Both controls share the same source glyph. Keep the semantic direction
+   * obvious by rotating backward -45° and forward +45°. The forward control
+   * is mirrored first, then rotated, so it remains the forward-facing version
+   * of the shared glyph.
+   */
+}
+.video-js .vjs-skip-backward-10 .vjs-icon-placeholder:before {
+  transform: rotate(-45deg);
 }
 .video-js .vjs-skip-forward-10 .vjs-icon-placeholder:before {
-  transform: scaleX(-1);
+  transform: rotate(45deg) scaleX(-1);
 }
 .video-js .vjs-playback-rate-svg {
   position: absolute;
@@ -71,6 +79,12 @@
   /* Purely decorative; must never intercept pointer events. Video.js's own
      .vjs-playback-rate-value carries the same pointer-events: none  */
   pointer-events: none;
+}
+.video-js .vjs-quality-selector-button .vjs-icon-placeholder:before {
+  content: "\f114";
+  font-family: VideoJS;
+  font-weight: normal;
+  font-style: normal;
 }
 .video-js {
   /* chromecast button plugin */

@@ -12,11 +12,14 @@ import {createChromecastButtonPlugin} from './plugins/chromecast-button';
 import {createCustomOverlaykPlugin} from './plugins/custom-overlay';
 import {createOverlayPlugin} from './plugins/overlay';
 import {createPlaybackRatePlugin} from './plugins/playback-rate-button';
+import {createQualitySelectorPlugin} from './plugins/quality-selector-button';
 import {createSubtitlesButtonPlugin} from './plugins/subtitles-button';
 import {ApiService} from '../api/api-service';
 import {createChromecastTechPlugin} from './plugins/chromecast-tech';
 import {ChromecastSender} from '../chromecast/chromecast-sender';
 import {ChromecastConnectionInfo, ChromecastPlayInfo} from '../models/cast-info';
+
+const DEFAULT_QUALITY_SELECTOR_LABEL = 'Quality';
 
 export class VideoPlayer {
     private player: any = null;
@@ -37,7 +40,12 @@ export class VideoPlayer {
     private emeVideoElement: HTMLVideoElement = null; // the tech video element that has the eme 'encrypted' listeners
     private legacyFairplayElements = new WeakSet<HTMLVideoElement>(); // the tech video elements that have the 'webkitneedkey' listener
 
-    constructor(private videojsInstance: any, baseUrl: string = null, projectId: number = 0, chromecastReceiverAppId: string = null) {
+    constructor(
+        private videojsInstance: any,
+        baseUrl: string = null,
+        projectId: number = 0,
+        chromecastReceiverAppId: string = null
+    ) {
         if (baseUrl && typeof baseUrl === 'string' && projectId > 0) {
             this.apiService = new ApiService(baseUrl.replace(/\/*$/, ''), projectId);
         }
@@ -48,6 +56,7 @@ export class VideoPlayer {
         createCustomOverlaykPlugin(videojsInstance);
         createOverlayPlugin(videojsInstance);
         createPlaybackRatePlugin(videojsInstance);
+        createQualitySelectorPlugin(videojsInstance);
         createSkipIntroPlugin(videojsInstance);
         createSubtitlesButtonPlugin(videojsInstance);
 
@@ -120,6 +129,9 @@ export class VideoPlayer {
                     'durationDisplay',
                     {name: 'spacer'},
                     'customPlaybackRateMenuButton',
+                    ...(initParams.qualitySelector
+                        ? [{name: 'customQualitySelectorButton', title: initParams.qualitySelectorLabel || DEFAULT_QUALITY_SELECTOR_LABEL}]
+                        : []),
                     'customSubtitlesButton',
                     'customAudioTrackButton',
                     'volumePanel',
@@ -141,6 +153,9 @@ export class VideoPlayer {
         };
 
         this.player = this.videojsInstance(videoElement, playOptions);
+        if (initParams.qualitySelector && typeof this.player.qualityLevels === 'function') {
+            this.player.qualityLevels();
+        }
         this.player.eme();
         this.player.eme.initLegacyFairplay();
         const initialTechElement = this.player.tech(true).el();
@@ -175,6 +190,7 @@ export class VideoPlayer {
                     .then(config => {
                         // since fetching is async, the player may be stopped, and we do not want to start play
                         if (!this.stopped) {
+                            this.resetQualitySelection();
                             this.player.src(this.getAndInitPlaySourcesFromConfig(config, playParams));
                         } else {
                             this.player.removeClass('vjs-waiting');
@@ -195,6 +211,7 @@ export class VideoPlayer {
         if (this.castSender && this.castSender.isConnected()) {
             console.error('video-player: play() is not supported when chromecast is connected');
         } else {
+            this.resetQualitySelection();
             this.player.src(this.getAndInitPlaySourcesFromConfig(playConfig));
 
             if (this.initParams.fullscreen) {
@@ -328,6 +345,17 @@ export class VideoPlayer {
         }
         console.error('No source was sound in the play config', playConfig);
         return [];
+    }
+
+    private resetQualitySelection() {
+        if (!this.initParams || !this.initParams.qualitySelector || typeof this.player.qualityLevels !== 'function') {
+            return;
+        }
+        const levels = this.player.qualityLevels();
+        for (let index = 0; index < levels.length; index++) {
+            levels[index].enabled = true;
+        }
+        this.player.trigger('qualityselectionchange');
     }
 
     private getPlaySourceFromEntitlement(entitlement: PlayEntitlement, playParams: PlayParams, trackParam: any) {

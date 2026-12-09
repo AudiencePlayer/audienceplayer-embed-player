@@ -74,9 +74,12 @@
         mask-size: 1em;
     }
 
-    /* forward uses the same icon, mirrored horizontally */
+    .vjs-skip-backward-10 .vjs-icon-placeholder:before {
+        transform: rotate(-45deg);
+    }
+
     .vjs-skip-forward-10 .vjs-icon-placeholder:before {
-        transform: scaleX(-1);
+        transform: rotate(45deg) scaleX(-1);
     }
 
     .vjs-playback-rate-svg {
@@ -88,6 +91,13 @@
         /* Purely decorative; must never intercept pointer events. Video.js's own
            .vjs-playback-rate-value carries the same pointer-events: none  */
         pointer-events: none;
+    }
+
+    .vjs-quality-selector-button .vjs-icon-placeholder:before {
+        content: '\f114';
+        font-family: VideoJS;
+        font-weight: normal;
+        font-style: normal;
     }
 
     /* chromecast button plugin */
