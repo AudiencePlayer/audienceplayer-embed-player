@@ -74,12 +74,6 @@
         mask-size: 1em;
     }
 
-    /*
-     * Both controls share the same source glyph. Keep the semantic direction
-     * obvious by rotating backward -45° and forward +45°. The forward control
-     * is mirrored first, then rotated, so it remains the forward-facing version
-     * of the shared glyph.
-     */
     .vjs-skip-backward-10 .vjs-icon-placeholder:before {
         transform: rotate(-45deg);
     }
@@ -100,8 +94,6 @@
     }
 
     .vjs-quality-selector-button .vjs-icon-placeholder:before {
-        // Video.js's bundled cog glyph: a settings launcher, not a claim about
-        // the currently selected playback resolution.
         content: '\f114';
         font-family: VideoJS;
         font-weight: normal;
