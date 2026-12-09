@@ -19,6 +19,8 @@ import {createChromecastTechPlugin} from './plugins/chromecast-tech';
 import {ChromecastSender} from '../chromecast/chromecast-sender';
 import {ChromecastConnectionInfo, ChromecastPlayInfo} from '../models/cast-info';
 
+const DEFAULT_QUALITY_SELECTOR_LABEL = 'Quality';
+
 export class VideoPlayer {
     private player: any = null;
     private apiService: ApiService = null;
@@ -127,7 +129,9 @@ export class VideoPlayer {
                     'durationDisplay',
                     {name: 'spacer'},
                     'customPlaybackRateMenuButton',
-                    ...(initParams.qualitySelector ? ['customQualitySelectorButton'] : []),
+                    ...(initParams.qualitySelector
+                        ? [{name: 'customQualitySelectorButton', title: initParams.qualitySelectorLabel || DEFAULT_QUALITY_SELECTOR_LABEL}]
+                        : []),
                     'customSubtitlesButton',
                     'customAudioTrackButton',
                     'volumePanel',

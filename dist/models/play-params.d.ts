@@ -6,6 +6,7 @@ export interface InitParams {
     fullscreen?: boolean;
     chromecastButton?: boolean;
     qualitySelector?: boolean;
+    qualitySelectorLabel?: string;
     defaultSkinClass?: string;
     skipButtons?: {
         forward: number;

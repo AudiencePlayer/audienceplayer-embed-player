@@ -1,6 +1,7 @@
 # Unreleased
 
 - Add the optional `qualitySelector` init parameter. It is disabled by default and shows Auto plus the stream's available quality levels only when the browser exposes at least two selectable levels.
+- Add the optional `qualitySelectorLabel` init parameter, the heading shown above the quality menu. It defaults to `Quality`; the host passes the translated text, since the library does not know the viewer's language.
 
 # 5.1.6
 
