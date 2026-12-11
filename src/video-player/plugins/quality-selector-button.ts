@@ -12,14 +12,38 @@ function isAuto(levels: any): boolean {
 }
 
 function setAuto(levels: any) {
+    const currentLevel =
+        typeof levels.selectedIndex === 'number' && levels.selectedIndex >= 0 && levels.selectedIndex < levels.length
+            ? levels[levels.selectedIndex]
+            : null;
+
     for (let index = 0; index < levels.length; index++) {
-        levels[index].enabled = true;
+        if (levels[index] !== currentLevel) {
+            levels[index].enabled = true;
+        }
+    }
+
+    if (currentLevel) {
+        currentLevel.enabled = true;
     }
 }
 
 function setQuality(levels: any, selectedLevel: any) {
+    if (selectedLevel.enabled) {
+        const spareLevel = Array.from({length: levels.length}, (_, index) => levels[index]).find(level => level !== selectedLevel);
+
+        if (spareLevel) {
+            spareLevel.enabled = true;
+            selectedLevel.enabled = false;
+        }
+    }
+
+    selectedLevel.enabled = true;
+
     for (let index = 0; index < levels.length; index++) {
-        levels[index].enabled = levels[index] === selectedLevel;
+        if (levels[index] !== selectedLevel) {
+            levels[index].enabled = false;
+        }
     }
 }
 
@@ -41,7 +65,9 @@ export function createQualitySelectorPlugin(videojsInstance: any) {
             options.label = 'Auto';
             options.selected = !!levels && isAuto(levels);
             super(player, options);
-            this.on(player, 'qualityselectionchange', () => this.selected(isAuto(levels)));
+            const updateSelection = () => this.selected(isAuto(levels));
+            this.on(player, 'qualityselectionchange', updateSelection);
+            this.on('dispose', () => this.off(player, 'qualityselectionchange', updateSelection));
         }
 
         handleClick() {
@@ -63,7 +89,9 @@ export function createQualitySelectorPlugin(videojsInstance: any) {
             options.selected = !!levels && isSelectedQuality(levels, options.level);
             super(player, options);
             this.level = options.level;
-            this.on(player, 'qualityselectionchange', () => this.selected(isSelectedQuality(levels, this.level)));
+            const updateSelection = () => this.selected(isSelectedQuality(levels, this.level));
+            this.on(player, 'qualityselectionchange', updateSelection);
+            this.on('dispose', () => this.off(player, 'qualityselectionchange', updateSelection));
         }
 
         handleClick() {
@@ -88,7 +116,6 @@ export function createQualitySelectorPlugin(videojsInstance: any) {
                 this.levels.addEventListener('addqualitylevel', this.updateMenu);
                 this.levels.addEventListener('removequalitylevel', this.updateMenu);
             }
-            this.on(player, 'qualityselectionchange', this.updateMenu);
             this.on('dispose', () => {
                 if (this.levels) {
                     this.levels.removeEventListener('addqualitylevel', this.updateMenu);
