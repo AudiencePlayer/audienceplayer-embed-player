@@ -1,3 +1,7 @@
+# 5.2.1
+
+- Fix fixed-quality selection so the web player reselects the requested rendition without leaving every quality level disabled, returns to Auto without a forced jump, and does not emit menu lifecycle errors.
+
 # 5.2.0
 
 - Add the optional `qualitySelector` init parameter. It is disabled by default and shows Auto plus the stream's available quality levels only when the browser exposes at least two selectable levels.
